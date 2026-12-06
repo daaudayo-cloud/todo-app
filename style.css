@@ -1,0 +1,282 @@
+/* ===== ベース ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #2b2f36;
+  --color-muted: #6b7280;
+  --color-border: #e3e7ed;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-success: #22c55e;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --radius: 10px;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== レイアウト ===== */
+.container {
+  max-width: 600px;
+  margin: 48px auto;
+  padding: 32px;
+  background: var(--color-surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.app-header {
+  margin-bottom: 24px;
+}
+
+.app-title {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* ===== 追加フォーム ===== */
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.todo-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* ===== ボタン共通 ===== */
+.btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:focus-visible,
+.btn-check:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.4);
+  outline-offset: 2px;
+}
+
+.btn-add {
+  padding: 12px 24px;
+  color: #fff;
+  background: var(--color-primary);
+  white-space: nowrap;
+}
+
+.btn-add:hover {
+  background: var(--color-primary-hover);
+}
+
+/* ===== 一覧の見出し・件数 ===== */
+.todo-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.todo-heading {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.todo-count {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* ===== 一覧 ===== */
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.todo-item:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* チェックボタン（完了時の✓はCSSで表示） */
+.btn-check {
+  position: relative;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: var(--color-surface);
+  border: 2px solid #c5ccd6;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.btn-check:hover {
+  border-color: var(--color-success);
+}
+
+/* 削除ボタン */
+.btn-delete {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: var(--color-danger);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.btn-delete:hover {
+  background: var(--color-danger-bg);
+  border-color: #fecaca;
+}
+
+/* ===== 完了済みのToDo（li に .is-done を付ける） ===== */
+.todo-item.is-done .btn-check {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.todo-item.is-done .btn-check::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  width: 7px;
+  height: 12px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.todo-item.is-done .todo-text {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+/* ===== 空のときのメッセージ ===== */
+.empty-message {
+  display: none;
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ul が空（子要素なし）のときだけ表示 */
+.todo-list:empty + .empty-message {
+  display: block;
+}
+
+/* ===== レスポンシブ（スマホ） ===== */
+@media (max-width: 480px) {
+  .container {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app-title {
+    font-size: 1.5rem;
+  }
+
+  .btn-add {
+    padding: 12px 18px;
+  }
+
+  .todo-item {
+    padding: 12px 4px;
+  }
+
+  .btn-check {
+    width: 32px;
+    height: 32px;
+  }
+
+  .todo-item.is-done .btn-check::after {
+    top: 5px;
+    left: 10px;
+  }
+
+  /* スマホでは指で押しやすいよう高さ44px以上を確保 */
+  .todo-input,
+  .btn-add,
+  .btn-delete {
+    min-height: 44px;
+  }
+
+  .btn-delete {
+    padding: 8px 12px;
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDoアプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1 class="app-title">ToDoリスト</h1>
+      <p class="app-subtitle">やることを追加して、終わったらチェックしましょう</p>
+    </header>
+
+    <!-- ToDo追加フォーム -->
+    <form id="todo-form" class="todo-form" autocomplete="off">
+      <label for="todo-input" class="visually-hidden">新しいToDo</label>
+      <input
+        type="text"
+        id="todo-input"
+        class="todo-input"
+        name="todo"
+        placeholder="新しいToDoを入力"
+        maxlength="100"
+      >
+      <button type="submit" id="add-button" class="btn btn-add">追加</button>
+    </form>
+
+    <!-- ToDo一覧 -->
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <div class="todo-summary">
+        <h2 id="todo-heading" class="todo-heading">ToDo一覧</h2>
+        <p class="todo-count">
+          全<span id="todo-total">0</span>件 ／ 完了 <span id="todo-done">0</span>件
+        </p>
+      </div>
+
+      <!-- JavaScriptでToDo（li要素）をここに描画する -->
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <!-- 一覧が空のときだけCSSで表示される -->
+      <p class="empty-message">ToDoがありません</p>
+    </section>
+  </main>
+
+  <!-- ToDo 1件分のひな形（JavaScriptで複製して使う） -->
+  <template id="todo-item-template">
+    <li class="todo-item" data-id="">
+      <button type="button" class="btn-check" aria-pressed="false" aria-label="完了にする"></button>
+      <span class="todo-text"></span>
+      <button type="button" class="btn btn-delete" aria-label="削除">削除</button>
+    </li>
+  </template>
+</body>
+</html>
