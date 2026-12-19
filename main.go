@@ -81,10 +81,13 @@ func main() {
 	mux.HandleFunc("POST /todos", s.requireAuth(s.createTodo))
 	mux.HandleFunc("PUT /todos/{id}", s.requireAuth(s.updateTodo))
 	mux.HandleFunc("DELETE /todos/{id}", s.requireAuth(s.deleteTodo))
+	registerFrontend(mux)
 
+	origins := allowedOrigins()
 	addr := ":8080"
 	log.Printf("Server starting on http://localhost%s", addr)
-	if err := http.ListenAndServe(addr, mux); err != nil {
+	log.Printf("CORSを許可するオリジン: %s", strings.Join(origins, ", "))
+	if err := http.ListenAndServe(addr, withCORS(origins, mux)); err != nil {
 		log.Fatal(err)
 	}
 }

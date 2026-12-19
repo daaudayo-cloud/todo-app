@@ -237,6 +237,112 @@ body {
   display: block;
 }
 
+/* ===== ログイン・会員登録画面 ===== */
+[hidden] {
+  display: none !important;
+}
+
+.auth-heading {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-add:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-switch {
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.btn-link {
+  padding: 4px;
+  font: inherit;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.btn-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* エラーメッセージ（中身が空のときは高さを取らない） */
+.form-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-danger);
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-error:not(:empty) {
+  padding: 10px 12px;
+  background: var(--color-danger-bg);
+  border-radius: var(--radius);
+}
+
+#todo-error:not(:empty) {
+  margin-bottom: 16px;
+}
+
+/* ログイン中のユーザー表示 */
+.user-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.user-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* ===== レスポンシブ（スマホ） ===== */
 @media (max-width: 480px) {
   .container {

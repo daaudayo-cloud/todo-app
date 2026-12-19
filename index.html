@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ToDoアプリ</title>
+  <!-- ファビコンは使わない（ブラウザが /favicon.ico を取りに行って404になるのを防ぐ） -->
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -14,35 +16,73 @@
       <p class="app-subtitle">やることを追加して、終わったらチェックしましょう</p>
     </header>
 
-    <!-- ToDo追加フォーム -->
-    <form id="todo-form" class="todo-form" autocomplete="off">
-      <label for="todo-input" class="visually-hidden">新しいToDo</label>
-      <input
-        type="text"
-        id="todo-input"
-        class="todo-input"
-        name="todo"
-        placeholder="新しいToDoを入力"
-        maxlength="100"
-      >
-      <button type="submit" id="add-button" class="btn btn-add">追加</button>
-    </form>
+    <!-- ===== ログイン・会員登録画面（未ログイン時に表示） ===== -->
+    <section id="auth-view" class="auth-view" aria-labelledby="auth-heading" hidden>
+      <h2 id="auth-heading" class="auth-heading">ログイン</h2>
 
-    <!-- ToDo一覧 -->
-    <section class="todo-section" aria-labelledby="todo-heading">
-      <div class="todo-summary">
-        <h2 id="todo-heading" class="todo-heading">ToDo一覧</h2>
-        <p class="todo-count">
-          全<span id="todo-total">0</span>件 ／ 完了 <span id="todo-done">0</span>件
-        </p>
+      <form id="auth-form" class="auth-form" novalidate>
+        <label class="field">
+          <span class="field-label">メールアドレス</span>
+          <input type="email" id="auth-email" class="todo-input" name="email"
+                 autocomplete="email" required>
+        </label>
+        <label class="field">
+          <span class="field-label">パスワード</span>
+          <input type="password" id="auth-password" class="todo-input" name="password"
+                 autocomplete="current-password" minlength="8" maxlength="72" required>
+          <span id="password-hint" class="field-hint" hidden>8文字以上で入力してください</span>
+        </label>
+
+        <p id="auth-error" class="form-error" role="alert"></p>
+
+        <button type="submit" id="auth-submit" class="btn btn-add btn-block">ログイン</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="auth-switch-text">アカウントをお持ちでない方は</span>
+        <button type="button" id="auth-switch" class="btn-link">会員登録</button>
+      </p>
+    </section>
+
+    <!-- ===== ToDo画面（ログイン時に表示） ===== -->
+    <div id="todo-view" hidden>
+      <div class="user-bar">
+        <span id="user-email" class="user-email"></span>
+        <button type="button" id="logout-button" class="btn-link">ログアウト</button>
       </div>
 
-      <!-- JavaScriptでToDo（li要素）をここに描画する -->
-      <ul id="todo-list" class="todo-list"></ul>
+      <!-- ToDo追加フォーム -->
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label for="todo-input" class="visually-hidden">新しいToDo</label>
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          name="todo"
+          placeholder="新しいToDoを入力"
+          maxlength="100"
+        >
+        <button type="submit" id="add-button" class="btn btn-add">追加</button>
+      </form>
 
-      <!-- 一覧が空のときだけCSSで表示される -->
-      <p class="empty-message">ToDoがありません</p>
-    </section>
+      <p id="todo-error" class="form-error" role="alert"></p>
+
+      <!-- ToDo一覧 -->
+      <section class="todo-section" aria-labelledby="todo-heading">
+        <div class="todo-summary">
+          <h2 id="todo-heading" class="todo-heading">ToDo一覧</h2>
+          <p class="todo-count">
+            全<span id="todo-total">0</span>件 ／ 完了 <span id="todo-done">0</span>件
+          </p>
+        </div>
+
+        <!-- JavaScriptでToDo（li要素）をここに描画する -->
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <!-- 一覧が空のときだけCSSで表示される -->
+        <p class="empty-message">ToDoがありません</p>
+      </section>
+    </div>
   </main>
 
   <!-- ToDo 1件分のひな形（JavaScriptで複製して使う） -->
