@@ -3,12 +3,14 @@
 /* =========================================================
  * 設定
  * ---------------------------------------------------------
- * Goサーバー（http://localhost:8080/）から画面を開いた場合は
- * 同じサーバーなので相対パスでAPIを呼ぶ。
- * Live Server など別のサーバーで開いた場合は、
- * Goサーバーのアドレスを直接指定する（CORSで許可が必要）。
+ * 画面はGoサーバーから配信されるので、APIは同じサーバーに
+ * 相対パス（/todos など）で送る。ローカル（localhost:8080）でも
+ * render（https://〜.onrender.com）でも、そのまま動く。
+ *
+ * 例外として、VS Code の Live Server（ポート5500）で開いた場合だけ、
+ * ローカルのGoサーバーを直接指定する（CORSで許可済み）。
  * ========================================================= */
-const API_BASE = location.port === '8080' ? '' : 'http://localhost:8080';
+const API_BASE = location.port === '5500' ? 'http://localhost:8080' : '';
 const TOKEN_KEY = 'todo-app.token';
 const EMAIL_KEY = 'todo-app.email';
 

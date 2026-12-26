@@ -44,7 +44,9 @@ type server struct {
 }
 
 func main() {
-	if err := godotenv.Load(); err != nil {
+	// ローカルでは .env から読み込む。render では .env が無く、
+	// ダッシュボードで設定した環境変数をそのまま使うので、無くてもエラーにしない。
+	if err := godotenv.Load(); err != nil && !errors.Is(err, os.ErrNotExist) {
 		log.Fatalf(".env の読み込みに失敗しました: %v", err)
 	}
 	dsn := os.Getenv("DATABASE_URL")
@@ -57,20 +59,17 @@ func main() {
 		log.Fatalf("JWT_SECRET を%dバイト以上で設定してください", minSecretBytes)
 	}
 
-	db, err := sql.Open("postgres", dsn)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	db, err := openDB(ctx, dsn)
 	if err != nil {
-		log.Fatalf("DBのオープンに失敗しました: %v", err)
-	}
-	defer db.Close()
-	if err := db.Ping(); err != nil {
 		log.Fatalf("DBへの接続に失敗しました: %v", err)
 	}
+	defer db.Close()
 	log.Println("DBに接続しました")
 
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	if err := ensureAuthSchema(ctx, db); err != nil {
-		log.Fatalf("users テーブルの準備に失敗しました: %v", err)
+	if err := ensureSchema(ctx, db); err != nil {
+		log.Fatalf("テーブルの準備に失敗しました: %v", err)
 	}
 
 	s := &server{db: db, jwtSecret: []byte(secret)}
@@ -84,7 +83,12 @@ func main() {
 	registerFrontend(mux)
 
 	origins := allowedOrigins()
-	addr := ":8080"
+	// render は環境変数 PORT で待ち受けるポートを指定する。未設定なら 8080。
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
+	}
+	addr := ":" + port
 	log.Printf("Server starting on http://localhost%s", addr)
 	log.Printf("CORSを許可するオリジン: %s", strings.Join(origins, ", "))
 	if err := http.ListenAndServe(addr, withCORS(origins, mux)); err != nil {

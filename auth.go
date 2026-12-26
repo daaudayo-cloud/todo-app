@@ -52,17 +52,6 @@ type claims struct {
 
 type ctxKey struct{}
 
-// ensureAuthSchema は認証に必要なカラムを users テーブルに用意します（何度実行しても安全）。
-// password カラムには平文ではなく bcrypt ハッシュを保存します。
-func ensureAuthSchema(ctx context.Context, db *sql.DB) error {
-	_, err := db.ExecContext(ctx, `
-		ALTER TABLE users ADD COLUMN IF NOT EXISTS email TEXT;
-		ALTER TABLE users ADD COLUMN IF NOT EXISTS password TEXT;
-		CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_key ON users (lower(email));
-	`)
-	return err
-}
-
 // POST /auth/register : 会員登録
 func (s *server) register(w http.ResponseWriter, r *http.Request) {
 	var req credentialsRequest

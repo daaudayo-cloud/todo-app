@@ -1,6 +1,7 @@
 package main
 
 import (
+	"embed"
 	"net/http"
 	"os"
 	"slices"
@@ -11,9 +12,14 @@ import (
 // 環境変数 CORS_ALLOWED_ORIGINS にカンマ区切りで指定すると上書きできます。
 const defaultAllowedOrigins = "http://localhost:5500,http://127.0.0.1:5500"
 
-// registerFrontend はフロントエンドのファイルだけを配信します。
-// プロジェクトのフォルダ全体を公開すると .env やソースコードまで見えてしまうため、
-// 配信するファイルを1つずつ指定しています。
+// フロントエンドの3ファイルを、ビルド時に実行ファイルの中へ埋め込みます。
+// こうすると render 上でどのフォルダから起動しても、確実に配信できます。
+// （埋め込むのはこの3つだけなので、.env やソースコードが公開されることはありません）
+//
+//go:embed index.html style.css script.js
+var frontendFS embed.FS
+
+// registerFrontend はフロントエンドのファイルを配信します。
 func registerFrontend(mux *http.ServeMux) {
 	files := map[string]string{
 		"GET /{$}":       "index.html",
@@ -23,7 +29,7 @@ func registerFrontend(mux *http.ServeMux) {
 	for pattern, name := range files {
 		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
 			w.Header().Set("Cache-Control", "no-cache")
-			http.ServeFile(w, r, name)
+			http.ServeFileFS(w, r, frontendFS, name)
 		})
 	}
 }
